@@ -14,8 +14,11 @@ import model.CustomerModel;
 import service.ManageCustomerService;
 import service.ManageCustomerServiceImpl;
 
+import javax.swing.*;
 import java.net.URL;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.ResourceBundle;
 
 public class CustomerManagementFormController implements Initializable {
@@ -88,18 +91,155 @@ public class CustomerManagementFormController implements Initializable {
     private TextField txtTitle;
 
     @FXML
-    void btnAddOnAction(ActionEvent event) {
+    void btnAddOnAction(ActionEvent event) throws SQLException {
+        try {
+            // Get all input values
+            String id = txtId.getText().trim();
+            String title = txtTitle.getText().trim();
+            String name = txtName.getText().trim();
+            String DOB = txtDOB.getText().trim();
+            String salaryText = txtSalary.getText().trim();
+            String address = txtAddress.getText().trim();
+            String city = txtCity.getText().trim();
+            String province = txtProvince.getText().trim();
+            String postalCode = txtPostalCode.getText().trim();
 
-        manageCustomerService.addCustomer(new CustomerModel());
+            // Validate all fields are filled (using AND, not OR!)
+            if (id.isEmpty() || title.isEmpty() || name.isEmpty() || DOB.isEmpty() ||
+                    salaryText.isEmpty() || address.isEmpty() || city.isEmpty() ||
+                    province.isEmpty() || postalCode.isEmpty()) {
+
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Please Fill All the Fields",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+                return; // Exit the method
+            }
+
+            // Parse salary after validation
+            Double salary = Double.parseDouble(salaryText);
+
+            // Add customer
+            boolean result = manageCustomerService.addCustomer(new CustomerModel(
+                    id,
+                    title,
+                    name,
+                    DOB,
+                    salary,
+                    address,
+                    city,
+                    province,
+                    postalCode
+            ));
+
+            // Show result
+            if (result) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Customer Added Successfully!",
+                        "Success",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+                clearTextAreas(); // Optional: Clear fields after success
+            } else {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Failed to Add Customer!",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Please enter a valid number for salary!",
+                    "Invalid Input",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "An error occurred: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            e.printStackTrace();
+        }
+        clearTextAreas();
+        loadItem();
     }
 
     @FXML
     void btnDeleteOnAction(ActionEvent event) {
+        try {
+            if (txtId.getText().isEmpty()){
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Fill the Field",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }else {
+                manageCustomerService.deleteCustomer(txtId.getText());
+                loadItem();
+                clearTextAreas();
+            }
 
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
-
+    //update customer
     @FXML
-    void btnUpdateOnAction(ActionEvent event) {
+    void btnUpdateOnAction(ActionEvent event) throws SQLException {
+        String id = txtId.getText().trim();
+        String title = txtTitle.getText().trim();
+        String name = txtName.getText().trim();
+        String DOB = txtDOB.getText().trim();
+        String salaryText = txtSalary.getText().trim();
+        String address = txtAddress.getText().trim();
+        String city = txtCity.getText().trim();
+        String province = txtProvince.getText().trim();
+        String postalCode = txtPostalCode.getText().trim();
+        //check empty text area
+        if(id.isEmpty() || title.isEmpty() || name.isEmpty() || DOB.isEmpty() ||
+                salaryText.isEmpty() || address.isEmpty() || city.isEmpty() ||
+                province.isEmpty() || postalCode.isEmpty()){
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Fill the Field",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+        Double salary = Double.parseDouble(salaryText);
+            boolean resullt;
+            try {
+                 resullt=manageCustomerService.updateCustomer(new CustomerModel(id,title,name,DOB,salary,address,city,province,postalCode));
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+            if(resullt){
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Customer Update Successfully!",
+                        "Success",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+            }else{
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Fail to Update",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }
+        loadItem();
+        clearTextAreas();
 
     }
     private void loadItem() throws SQLException {

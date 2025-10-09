@@ -21,7 +21,7 @@ public class ManageCustomerServiceImpl implements ManageCustomerService{
                     resultSet.getString("CustID"),
                     resultSet.getString("CustTitle"),
                     resultSet.getString("CustName"),
-                    resultSet.getDate("DOB"),
+                    resultSet.getDate("DOB").toString(),
                     resultSet.getDouble("salary"),
                     resultSet.getString("CustAddress"),
                     resultSet.getString("City"),
@@ -33,7 +33,17 @@ public class ManageCustomerServiceImpl implements ManageCustomerService{
     }
 
     @Override
-    public boolean addCustomer(CustomerModel customer) {
-        return false;
+    public boolean addCustomer(CustomerModel customer) throws SQLException {
+        return customerManagementRepository.addCustomer(customer);
+    }
+
+    @Override
+    public boolean deleteCustomer(String id) throws SQLException {
+        return customerManagementRepository.deleteCustomer(id);
+    }
+
+    @Override
+    public boolean updateCustomer(CustomerModel customer) throws SQLException {
+        return customerManagementRepository.updateCustomer(customer);
     }
 }

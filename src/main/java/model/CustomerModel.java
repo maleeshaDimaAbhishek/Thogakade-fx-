@@ -15,7 +15,7 @@ public class CustomerModel {
     private String id;
     private String title;
     private String name;
-    private Date DOB;
+    private String DOB;
     private double salary;
     private String address;
     private String city;
