@@ -1,14 +1,15 @@
-package repository;
+package repository.repositoryImpl;
 
 import db.DBConnection;
-import model.CustomerModel;
+import model.Customer;
+import repository.CustomerManagementRepository;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class CustomerManageRepositoryImpl implements CustomerManagementRepository{
+public class CustomerManageRepositoryImpl implements CustomerManagementRepository {
     Connection connection;
 
     {
@@ -20,7 +21,7 @@ public class CustomerManageRepositoryImpl implements CustomerManagementRepositor
     }
 
     @Override
-    public boolean addCustomer(CustomerModel customer) throws SQLException {
+    public boolean addCustomer(Customer customer) throws SQLException {
         PreparedStatement preparedStatement=connection.prepareStatement("INSERT INTO Customer(CustID,CustTitle,CustName,DOB,salary,CustAddress,City,Province,PostalCode) VALUES(?,?,?,?,?,?,?,?,?);");
         preparedStatement.setObject(1,customer.getId());
         preparedStatement.setObject(2,customer.getTitle());
@@ -31,10 +32,7 @@ public class CustomerManageRepositoryImpl implements CustomerManagementRepositor
         preparedStatement.setObject(7,customer.getCity());
         preparedStatement.setObject(8,customer.getProvince());
         preparedStatement.setObject(9,customer.getPostalCode());
-        if (preparedStatement.executeUpdate()>0){
-            return true;
-        }
-        return false;
+        return preparedStatement.executeUpdate()>0;
     }
     @Override
     public boolean deleteCustomer(String id) throws SQLException {
@@ -46,7 +44,7 @@ public class CustomerManageRepositoryImpl implements CustomerManagementRepositor
         return false;
     }
     @Override
-    public boolean updateCustomer(CustomerModel customer) throws SQLException {
+    public boolean updateCustomer(Customer customer) throws SQLException {
         PreparedStatement preparedStatement = connection.prepareStatement("UPDATE Customer SET CustTitle = ?, CustName = ?, DOB = ?, salary =?, CustAddress=?, City=? ,Province=?, PostalCode=?  WHERE CustID = ?;");
 
         preparedStatement.setObject(1,customer.getTitle());
@@ -58,9 +56,6 @@ public class CustomerManageRepositoryImpl implements CustomerManagementRepositor
         preparedStatement.setObject(7,customer.getProvince());
         preparedStatement.setObject(8,customer.getPostalCode());
         preparedStatement.setObject(9,customer.getId());
-        if (preparedStatement.executeUpdate()>0){
-            return true;
-        }
-        return false;
+        return preparedStatement.executeUpdate()>0;
     }
 }

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ItemController">
+   <children>
+      <TableView fx:id="tblItem" layoutX="48.0" layoutY="7.0" prefHeight="200.0" prefWidth="504.0">
+        <columns>
+          <TableColumn fx:id="itemCode" prefWidth="74.0" text="Item Code" />
+          <TableColumn fx:id="description" prefWidth="116.0" text="Description" />
+            <TableColumn fx:id="packSize" prefWidth="102.0" text="Pack Size" />
+            <TableColumn fx:id="unitPrice" prefWidth="101.0" text="Unit Price" />
+            <TableColumn fx:id="Quantity" prefWidth="110.0" text="Quantity" />
+        </columns>
+      </TableView>
+      <Label layoutX="40.0" layoutY="225.0" text="Item Code:">
+         <font>
+            <Font name="SansSerif Bold" size="13.0" />
+         </font>
+      </Label>
+      <Label layoutX="40.0" layoutY="296.0" text="Pack Size :">
+         <font>
+            <Font name="SansSerif Bold" size="13.0" />
+         </font>
+      </Label>
+      <Label layoutX="29.0" layoutY="260.0" text="Desscription :">
+         <font>
+            <Font name="SansSerif Bold" size="13.0" />
+         </font>
+      </Label>
+      <TextField fx:id="txtItemCode" layoutX="119.0" layoutY="221.0" />
+      <TextField fx:id="txtDescription" layoutX="119.0" layoutY="256.0" />
+      <TextField fx:id="txtPackSize" layoutX="119.0" layoutY="292.0" />
+      <Label layoutX="300.0" layoutY="243.0" text="Unit Price :">
+         <font>
+            <Font name="SansSerif Bold" size="13.0" />
+         </font>
+      </Label>
+      <Label layoutX="303.0" layoutY="278.0" text="Quantity :">
+         <font>
+            <Font name="SansSerif Bold" size="13.0" />
+         </font>
+      </Label>
+      <TextField fx:id="txtUnitPrice" layoutX="379.0" layoutY="239.0" />
+      <TextField fx:id="txtQuantity" layoutX="379.0" layoutY="274.0" />
+      <JFXButton fx:id="btnAdd" layoutX="96.0" layoutY="341.0" onAction="#btnAddOnAction" text="Add" textFill="#16c427">
+         <font>
+            <Font name="Noto Serif Sinhala Bold" size="14.0" />
+         </font>
+      </JFXButton>
+      <JFXButton fx:id="btnDelete" layoutX="428.0" layoutY="341.0" onAction="#btnDeleteOnAction" text="Delete" textFill="#fc0000">
+         <font>
+            <Font name="Noto Serif Sinhala Bold" size="14.0" />
+         </font>
+      </JFXButton>
+      <JFXButton fx:id="btnUpdate" layoutX="246.0" layoutY="341.0" onAction="#btnUpdateOnAction" text="Update" textFill="#7100f2">
+         <font>
+            <Font name="Noto Serif Sinhala Bold" size="14.0" />
+         </font>
+      </JFXButton>
+   </children>
+</AnchorPane>

@@ -10,20 +10,18 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import model.CustomerModel;
+import model.Customer;
 import service.ManageCustomerService;
-import service.ManageCustomerServiceImpl;
+import service.serviceImpl.ManageCustomerServiceImpl;
 
 import javax.swing.*;
 import java.net.URL;
 import java.sql.SQLException;
-import java.time.LocalDate;
-import java.util.Date;
 import java.util.ResourceBundle;
 
 public class CustomerManagementFormController implements Initializable {
     ManageCustomerService manageCustomerService=new ManageCustomerServiceImpl();
-    ObservableList<CustomerModel> customerList= FXCollections.observableArrayList();
+    ObservableList<Customer> customerList= FXCollections.observableArrayList();
     @FXML
     private TableColumn<?, ?> Address;
 
@@ -58,7 +56,7 @@ public class CustomerManagementFormController implements Initializable {
     private TableColumn<?, ?> postalCode;
 
     @FXML
-    private TableView<CustomerModel> tblCustomer;
+    private TableView<Customer> tblCustomer;
 
     @FXML
     private TableColumn<?, ?> title;
@@ -122,7 +120,7 @@ public class CustomerManagementFormController implements Initializable {
             Double salary = Double.parseDouble(salaryText);
 
             // Add customer
-            boolean result = manageCustomerService.addCustomer(new CustomerModel(
+            boolean result = manageCustomerService.addCustomer(new Customer(
                     id,
                     title,
                     name,
@@ -219,7 +217,7 @@ public class CustomerManagementFormController implements Initializable {
         Double salary = Double.parseDouble(salaryText);
             boolean resullt;
             try {
-                 resullt=manageCustomerService.updateCustomer(new CustomerModel(id,title,name,DOB,salary,address,city,province,postalCode));
+                 resullt=manageCustomerService.updateCustomer(new Customer(id,title,name,DOB,salary,address,city,province,postalCode));
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             }

@@ -1,23 +1,23 @@
-package service;
+package service.serviceImpl;
 
-import javafx.beans.Observable;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import model.CustomerModel;
-import repository.CustomerManageRepositoryImpl;
+import model.Customer;
+import repository.repositoryImpl.CustomerManageRepositoryImpl;
 import repository.CustomerManagementRepository;
+import service.ManageCustomerService;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class ManageCustomerServiceImpl implements ManageCustomerService{
+public class ManageCustomerServiceImpl implements ManageCustomerService {
     CustomerManagementRepository  customerManagementRepository= new CustomerManageRepositoryImpl();
     @Override
-    public ObservableList<CustomerModel> getAll() throws SQLException {
+    public ObservableList<Customer> getAll() throws SQLException {
         ResultSet resultSet=customerManagementRepository.getAll();
-        ObservableList<CustomerModel> customerList= FXCollections.observableArrayList();
+        ObservableList<Customer> customerList= FXCollections.observableArrayList();
         while (resultSet.next()){
-            customerList.add(new CustomerModel(
+            customerList.add(new Customer(
                     resultSet.getString("CustID"),
                     resultSet.getString("CustTitle"),
                     resultSet.getString("CustName"),
@@ -33,7 +33,7 @@ public class ManageCustomerServiceImpl implements ManageCustomerService{
     }
 
     @Override
-    public boolean addCustomer(CustomerModel customer) throws SQLException {
+    public boolean addCustomer(Customer customer) throws SQLException {
         return customerManagementRepository.addCustomer(customer);
     }
 
@@ -43,7 +43,7 @@ public class ManageCustomerServiceImpl implements ManageCustomerService{
     }
 
     @Override
-    public boolean updateCustomer(CustomerModel customer) throws SQLException {
+    public boolean updateCustomer(Customer customer) throws SQLException {
         return customerManagementRepository.updateCustomer(customer);
     }
 }
