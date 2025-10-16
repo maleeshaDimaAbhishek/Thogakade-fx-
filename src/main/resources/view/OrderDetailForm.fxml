@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.OrderDetailsFormController">
+   <children>
+      <TableView fx:id="tblOrderDetails" layoutX="53.0" layoutY="100.0" prefHeight="200.0" prefWidth="495.0">
+        <columns>
+          <TableColumn fx:id="orderId" prefWidth="85.0" text="OrderId" />
+          <TableColumn fx:id="ItemCode" prefWidth="156.0" text="ItemCode" />
+            <TableColumn fx:id="Quantity" prefWidth="119.0" text="Quantity" />
+            <TableColumn fx:id="discount" prefWidth="134.0" text="Discount" />
+        </columns>
+      </TableView>
+   </children>
+</AnchorPane>

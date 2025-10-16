@@ -13,6 +13,7 @@ import java.io.IOException;
 public class DashBoardFormController {
     Stage customerForm=new Stage();
     Stage itemForm=new Stage();
+    Stage orderManage=new Stage();
     @FXML
     private Button btnManageCustomer;
 
@@ -53,8 +54,9 @@ public class DashBoardFormController {
     }
 
     @FXML
-    void btnManageOrdersOnAction(ActionEvent event) {
-
+    void btnManageOrdersOnAction(ActionEvent event) throws IOException {
+        orderManage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/OrderForm.fxml"))));
+        orderManage.show();
     }
 
 }
